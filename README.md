@@ -2,8 +2,7 @@
 
 This directory contains the study-specific code intended for public release: the Python workflows used for population generation and analysis, together with a standalone transverse-tubule (T-tubule) configuration module.
 
-> **Public-release scope:** the Python scripts and `t_tubule_model/` are included. The complete CUDA/C++ implementation in `cell_model/` is not part of this release.
-
+> **Public-release scope:** the Python scripts and `t_tubule_model/` are included. 
 The underlying previously published rabbit ventricular-myocyte model is available at:
 
 https://bitbucket.org/quslab/long-lasting-spark-model/src
