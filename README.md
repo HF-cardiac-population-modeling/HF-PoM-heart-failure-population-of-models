@@ -21,8 +21,7 @@ https://bitbucket.org/quslab/long-lasting-spark-model/src
 `t_tubule_model/` contains the CRU-level T-tubule configuration logic used in the study. Surface CRUs retain membrane access, whereas internal CRUs can be independently detubulated according to a specified removal probability. Detubulated CRUs have their local L-type Ca2+ channel count and Na+/Ca2+ exchanger scale set to zero.
 
 - `t_tubule_model/TTubuleModel.hpp`: header-only T-tubule configuration generator.
-- `t_tubule_model/example.cpp`: minimal standalone example.
-- `t_tubule_model/README.md`: detailed model representation, reproducibility notes, and usage instructions.
+
 
 ## Requirements
 
