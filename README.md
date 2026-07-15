@@ -1,3 +1,58 @@
+## Datasets
+
+| File | Rows | One row represents | Key | Main contents |
+|---|---:|---|---|---|
+| `cell_subgroup_parameters.csv` | 394 | One model | `case_id` | Phenotype subgroup and corresponding healthy and HF parameter values |
+| `healthy_PoM_phenotype_by_pcl.csv` | 394 | One healthy model | `case_id` | Biomarkers and phenotype flags at PCLs of 400, 600 and 1000 ms |
+| `HF_PoM_phenotype_by_pcl.csv` | 394 | One HF model | `case_id` | Corresponding HF biomarkers and phenotype flags at the same PCLs |
+| `restoration_condition_phenotype.csv` | 15,366 | One model under one restoration condition at one PCL | `case_id`, `pcl_ms`, `condition_name` | Restored parameter values, changes from the HF baseline and phenotype outcomes for 13 restoration conditions |
+
+### `cell_subgroup_parameters.csv`
+
+The table contains the 394 models used in the population analyses. Columns prefixed with `healthy_` and `HF_` give the corresponding parameter values before and after HF remodeling. The `subgroup` column contains the pacing-dependent phenotype classification.
+
+The model parameters include SERCA uptake (`vup`), RyR activity (`kRyR`), CRU coupling (`kcoup`), T-tubule removal (`phi`), potassium-current conductances, NCX, sodium current, Na/K-pump activity and L-type Ca²⁺ current.
+
+### Healthy and HF phenotype tables
+
+`healthy_PoM_phenotype_by_pcl.csv` and `HF_PoM_phenotype_by_pcl.csv` have the same structure. Column suffixes indicate the pacing cycle length:
+
+```text
+_pcl400
+_pcl600
+_pcl1000
+```
+
+For each PCL, the tables report:
+
+- `APD50` and `APD90`: action-potential durations;
+- `Ca_amp`: Ca²⁺-transient amplitude;
+- `Ca_dia`: diastolic cytosolic Ca²⁺;
+- `CTD90`: Ca²⁺-transient duration to 90% recovery;
+- `alternans_flag`: Ca²⁺ alternans;
+- `pause_dad_flag` and `pacing_dad_flag`: pause and pacing DADs;
+- `pause_ta_flag` and `pacing_ta_flag`: pause and pacing triggered activity.
+
+Phenotype flags use `1` for present and `0` for absent. APD, CTD and PCL values are reported in milliseconds.
+
+### `restoration_condition_phenotype.csv`
+
+This long-format table contains results for 394 models, three PCLs and 13 single- or multi-target restoration conditions. Each row is uniquely identified by:
+
+```text
+case_id + pcl_ms + condition_name
+```
+
+The main column groups are:
+
+- model metadata: `case_id`, `subgroup` and `pcl_ms`;
+- restoration metadata: `condition_name`, `condition_type`, `n_restored_targets` and `restored_targets`;
+- restored parameter values: columns prefixed with `cond_`;
+- changes from the HF baseline: columns prefixed with `delta_from_hf_`;
+- phenotype outcomes: alternans, pause/pacing DAD and pause/pacing TA flags;
+- derived outcomes: `primary_phenotype_state` and `any_abnormal_flag`.
+
+`primary_phenotype_state` is defined from Ca²⁺ alternans and pause DAD as `Neither`, `Alternans only`, `DAD only` or `Both`. `any_abnormal_flag` indicates the presence of Ca²⁺ alternans or pause DAD.
 # Study-specific analysis and T-tubule code
 
 This directory contains the study-specific code intended for public release: the Python workflows used for population generation and analysis, together with a standalone transverse-tubule (T-tubule) configuration module.
